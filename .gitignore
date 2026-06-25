@@ -1,0 +1,5 @@
+libkaappi_math.dylib
+libkaappi_math.so
+*.o
+.zig-cache/
+zig-out/
