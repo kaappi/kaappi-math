@@ -12,12 +12,22 @@ No external dependencies. Pure math functions compiled to a shared library.
 thottam install kaappi-math
 ```
 
-Or build from source:
+Or build from source (requires [Zig](https://ziglang.org/download/) —
+the Makefile runs `zig build-lib`):
 
 ```bash
-zig build
+make
+cp libkaappi_math.dylib ~/.kaappi/lib/   # libkaappi_math.so on Linux
 kaappi --lib-path ./lib tests/test-math.scm
 ```
+
+The copy step is what `thottam install` does for you: kaappi's `ffi-open`
+looks in `~/.kaappi/lib/` for installed libraries. Setting
+`DYLD_LIBRARY_PATH` instead does not work on macOS — the notarized
+release binary's hardened runtime ignores it. Release binaries before
+v0.16.0 cannot load locally built libraries at all (they lack the
+`disable-library-validation` entitlement), so if `ffi-open` still fails
+after copying, check `kaappi --version` and upgrade.
 
 ## Usage
 
